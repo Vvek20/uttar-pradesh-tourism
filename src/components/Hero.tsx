@@ -3,9 +3,11 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/language";
 
 export function Hero() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const { language } = useLanguage();
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 90);
@@ -18,8 +20,14 @@ export function Hero() {
     <section className="hero">
       <header className={`hero-topbar ${isScrolled ? "scrolled" : ""}`}>
         <Link href="/" className="brand-pill">
-          <span className="brand-title">Explore</span>
-          <span className="brand-sub">Uttar Pradesh</span>
+          <span className="brand-emblem" aria-hidden>
+            <span className="emblem-drum">🪘</span>
+            <span className="emblem-arch">🏛️</span>
+          </span>
+          <span className="brand-copy">
+            <span className="brand-title">{language === "hi" ? "अन्वेषण" : "EXPLORE"}</span>
+            <span className="brand-sub">{language === "hi" ? "उत्तर प्रदेश" : "UTTAR PRADESH"}</span>
+          </span>
         </Link>
         <Link href="/menu" className="header-burger" aria-label="Open menu">
           <span />
@@ -34,9 +42,13 @@ export function Hero() {
         transition={{ duration: 0.8 }}
         className="hero-content"
       >
-        <p className="tag">THE HEARTLAND OF INDIA</p>
+        <p className="editorial-badge">
+          <span className="dot" /> {language === "hi" ? "भारत का हृदय स्थल" : "THE HEARTLAND OF INDIA"}
+        </p>
         <h1>
-          Explore <span>Uttar Pradesh</span>
+          {language === "hi" ? "अन्वेषण" : "Explore"}{" "}
+          <br />
+          <span>{language === "hi" ? "उत्तर प्रदेश" : "Uttar Pradesh"}</span>
         </h1>
       </motion.div>
     </section>

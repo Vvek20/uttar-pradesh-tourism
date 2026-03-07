@@ -1,96 +1,67 @@
-import Link from "next/link";
+"use client";
 
-const destinationMenu = [
-  {
-    city: "Agra",
-    type: "Heritage",
-    places: "Taj Mahal, Agra Fort, Itmad-ud-Daulah"
-  },
-  {
-    city: "Varanasi",
-    type: "Hindu, Ghats",
-    places: "Kashi Vishwanath, Dashashwamedh, Assi Ghat"
-  },
-  {
-    city: "Ayodhya",
-    type: "Hindu",
-    places: "Ram Janmabhoomi, Hanuman Garhi, Ram ki Paidi"
-  },
-  {
-    city: "Mathura",
-    type: "Hindu",
-    places: "Krishna Janmabhoomi, Vishram Ghat"
-  },
-  {
-    city: "Vrindavan",
-    type: "Hindu",
-    places: "Banke Bihari, ISKCON, Prem Mandir"
-  },
-  {
-    city: "Lucknow",
-    type: "Heritage, Food",
-    places: "Bara Imambara, Chhota Imambara, Rumi Darwaza"
-  },
-  {
-    city: "Prayagraj",
-    type: "Hindu, Ghats",
-    places: "Sangam, Anand Bhavan"
-  },
-  {
-    city: "Sarnath",
-    type: "Buddhist",
-    places: "Dhamek Stupa, ruins, temples"
-  },
-  {
-    city: "Kushinagar",
-    type: "Buddhist",
-    places: "Mahaparinirvan Temple, Ramabhar Stupa"
-  },
-  {
-    city: "Jhansi",
-    type: "Heritage",
-    places: "Jhansi Fort, Rani Mahal"
-  },
-  {
-    city: "Hastinapur",
-    type: "Jain, Wildlife",
-    places: "Jambudweep, sanctuary"
-  }
-];
+import Link from "next/link";
+import { useLanguage } from "@/context/language";
 
 export default function MenuPage() {
+  const { language, toggleLanguage } = useLanguage();
+
+  const menuItems =
+    language === "hi"
+      ? [
+          { label: "हमारे बारे में", href: "/" },
+          { label: "समुद्र तट", href: "/beaches" },
+          { label: "हिल स्टेशन", href: "/hill-stations" },
+          { label: "किले", href: "/forts" },
+          { label: "वन्यजीव", href: "/wildlife" },
+          { label: "धार्मिक", href: "/religious" },
+          { label: "संस्कृति", href: "/culture" },
+          { label: "संपर्क करें", href: "/" }
+        ]
+      : [
+          { label: "Home", href: "/" },
+          { label: "About Us", href: "/about" },
+          { label: "Beaches", href: "/beaches" },
+          { label: "Hill Stations", href: "/hill-stations" },
+          { label: "Forts", href: "/forts" },
+          { label: "Wildlife", href: "/wildlife" },
+          { label: "Religious", href: "/religious" },
+          { label: "Culture", href: "/culture" },
+          { label: "Contact Us", href: "/" }
+        ];
+
   return (
     <main className="menu-page">
       <header className="menu-header">
         <Link href="/" className="brand-pill">
-          <span className="brand-title">Explore</span>
-          <span className="brand-sub">Uttar Pradesh</span>
+          <span className="brand-emblem" aria-hidden>
+            <span className="emblem-drum">🪘</span>
+            <span className="emblem-arch">🏛️</span>
+          </span>
+          <span className="brand-copy">
+            <span className="brand-title">{language === "hi" ? "अन्वेषण" : "EXPLORE"}</span>
+            <span className="brand-sub">{language === "hi" ? "उत्तर प्रदेश" : "UTTAR PRADESH"}</span>
+          </span>
         </Link>
-        <Link href="/" className="menu-close" aria-label="Close menu">
+        <Link href="/" className="menu-close" aria-label={language === "hi" ? "बंद करें" : "Close menu"}>
           <span />
           <span />
         </Link>
       </header>
 
       <section className="menu-body container">
-        <div className="menu-watermark">UTTAR PRADESH</div>
-        <div className="menu-table-wrap">
-          <div className="menu-table-head">
-            <span>City/Area</span>
-            <span>Main Type</span>
-            <span>Key Places (short)</span>
-          </div>
-          <nav className="menu-list" aria-label="Destination menu">
-            {destinationMenu.map((item) => (
-              <Link href="/" className="menu-row" key={item.city}>
-                <span className="menu-city">{item.city}</span>
-                <span className="menu-type">{item.type}</span>
-                <span className="menu-places">{item.places}</span>
-              </Link>
-            ))}
-          </nav>
-        </div>
-        <div className="menu-vertical">Uttar Pradesh</div>
+        <div className="menu-watermark">{language === "hi" ? "उत्तर प्रदेश" : "UTTAR PRADESH"}</div>
+        <nav className="menu-simple-list" aria-label="Main menu">
+          {menuItems.map((item, index) => (
+            <Link href={item.href} className="menu-simple-item" key={item.label}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <button className="menu-vertical menu-lang-btn" onClick={toggleLanguage}>
+          {language === "en" ? "हिंदी" : "English"}
+        </button>
       </section>
     </main>
   );

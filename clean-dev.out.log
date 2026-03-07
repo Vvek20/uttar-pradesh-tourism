@@ -1,0 +1,12 @@
+
+> uttar-pradesh-tourism@0.1.0 dev
+> next dev --port 3000
+
+  ▲ Next.js 14.2.5
+  - Local:        http://localhost:3000
+
+ ✓ Starting...
+ ✓ Ready in 3.7s
+ ○ Compiling / ...
+ ✓ Compiled / in 10.7s (1253 modules)
+ GET / 200 in 102ms

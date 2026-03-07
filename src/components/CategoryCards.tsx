@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { categories, categoryOrder } from "@/data/tourismData";
+import { useLanguage } from "@/context/language";
 
 const cardTheme: Record<string, { accent: string; cardBg: string; badgeBg: string }> = {
   beaches: { accent: "#1699e6", cardBg: "#eaf4fb", badgeBg: "#d6eaf7" },
@@ -15,10 +16,14 @@ const cardTheme: Record<string, { accent: string; cardBg: string; badgeBg: strin
 };
 
 export function CategoryCards() {
+  const { language } = useLanguage();
+
   return (
     <section className="section container adventure-section">
       <div className="section-title-wrap adventure-title-wrap">
-        <h2 className="adventure-title">Choose Your Adventure</h2>
+        <h2 className="adventure-title">
+          {language === "hi" ? "अपना रोमांच चुनें" : "Choose Your Adventure"}
+        </h2>
       </div>
       <div className="stats-grid">
         {categoryOrder.map((key, index) => {
@@ -45,9 +50,9 @@ export function CategoryCards() {
               >
                 <div className="icon-box">{category.icon}</div>
                 <h3>{category.count}</h3>
-                <p className="muted">PLACES</p>
-                <h4>{category.label}</h4>
-                <p className="updated">{category.updatedOn}</p>
+                <p className="muted">{language === "hi" ? "स्थान" : "PLACES"}</p>
+                <h4>{category.label[language]}</h4>
+                <p className="updated">{category.updatedOn[language]}</p>
               </Link>
             </motion.div>
           );
